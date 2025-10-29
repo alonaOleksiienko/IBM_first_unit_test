@@ -27,4 +27,11 @@ public class Calculator {
     public boolean isEven(int number) {
         return number % 2 == 0;
     }
+    public double sqrt(double number) {
+    if (number < 0) {
+        throw new IllegalArgumentException("Cannot calculate square root of negative number!");
+    }
+    return Math.sqrt(number);
+}
+
 }

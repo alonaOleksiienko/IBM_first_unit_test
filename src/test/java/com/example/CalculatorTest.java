@@ -71,4 +71,49 @@ public class CalculatorTest {
         assertThat(result).isEqualTo(expected);
         System.out.println("✅ " + a + " + " + b + " = " + result);
     }
+
+    // ✅ Square root tests
+
+    @Test
+    void testSquareRootOf16() {
+        double result = calculator.sqrt(16);
+        assertThat(result).isCloseTo(4.0, within(0.01));
+        System.out.println("✅ √16 test passed");
+    }
+
+    @Test
+    void testSquareRootOf25() {
+        double result = calculator.sqrt(25);
+        assertThat(result).isCloseTo(5.0, within(0.01));
+        System.out.println("✅ √25 test passed");
+    }
+
+    @Test
+    void testSquareRootOf2() {
+        double result = calculator.sqrt(2);
+        assertThat(result).isCloseTo(1.414, within(0.01));
+        System.out.println("✅ √2 test passed");
+    }
+
+    @Test
+    void testSquareRootOf0() {
+        double result = calculator.sqrt(0);
+        assertThat(result).isCloseTo(0.0, within(0.01));
+        System.out.println("✅ √0 test passed");
+    }
+
+    @Test
+    void testSquareRootOf1() {
+        double result = calculator.sqrt(1);
+        assertThat(result).isCloseTo(1.0, within(0.01));
+        System.out.println("✅ √1 test passed");
+    }
+
+    @Test
+    void testSquareRootOfNegativeNumberThrowsException() {
+        assertThatThrownBy(() -> calculator.sqrt(-4))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("Cannot calculate square root of negative number!");
+        System.out.println("✅ √(-4) exception test passed");
+    }
 }
